@@ -1,0 +1,11 @@
+# Each run trains all selected models on exactly the same messages.
+models = ["tfidf", "frozen", "tuned"]
+examples_per_class = 32
+seed = 7
+
+# Keep this fixed across experiments to compare the same validation messages.
+validation_size = 100
+
+# Only the tuned encoder uses these settings.
+epochs = 1
+learning_rate = 0.00002

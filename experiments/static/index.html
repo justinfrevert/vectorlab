@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VectorLab · Embedding playground</title>
+    <link rel="icon" href="logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="#playground"
+          ><img src="logo.svg" width="32" height="32" alt="" />VectorLab</a
+        >
+        <nav aria-label="Workspace">
+          <a href="#playground" class="active" id="home-link"
+            ><i data-icon="flask-conical"></i>Playground</a
+          >
+          <a href="#history" id="history-link"><i data-icon="history"></i>Run history</a>
+        </nav>
+        <div class="tools">
+          <span class="runtime"
+            ><span id="status-dot"></span><span id="status-text">Local CPU</span></span
+          >
+          <button class="plain" id="guide"><i data-icon="book-open"></i>Guide</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="playground">
+        <div class="title-row">
+          <div>
+            <h1>Embedding playground</h1>
+            <p>Explore the banking demo or select your own labeled CSV.</p>
+          </div>
+          <div class="dataset-tools">
+            <button
+              class="outline dataset"
+              id="dataset"
+              disabled
+              title="Choose a dataset or load a CSV"
+            >
+              <i data-icon="database"></i><span id="dataset-name">NLU++ Banking</span
+              ><i data-icon="chevron-down"></i>
+            </button>
+            <button class="outline" id="export" disabled>Save model</button>
+          </div>
+        </div>
+        <div id="alert" role="alert" hidden></div>
+        <div class="work-area">
+          <form class="card config" id="form">
+            <div class="card-head">
+              <h2><i data-icon="sliders-horizontal"></i>Configuration</h2>
+              <button
+                class="icon-btn"
+                type="button"
+                id="reset"
+                title="Reset to defaults"
+                aria-label="Reset to defaults"
+              >
+                <i data-icon="rotate-ccw"></i>
+              </button>
+            </div>
+            <fieldset id="fields">
+              <div class="range-group">
+                <div class="field-row">
+                  <label for="examples">Examples per intent</label
+                  ><button
+                    type="button"
+                    class="hint"
+                    data-help="examples"
+                    aria-label="About examples per intent"
+                  >
+                    <i data-icon="info"></i></button
+                  ><output for="examples" id="example-value">32</output>
+                </div>
+                <input type="range" id="examples" min="5" max="64" value="32" />
+                <div class="ticks">
+                  <span id="min-examples">5</span><span id="samples"></span
+                  ><span id="max-examples">64</span>
+                </div>
+              </div>
+              <div class="range-group" id="epoch-group">
+                <div class="field-row">
+                  <label for="epochs">Training epochs</label
+                  ><button
+                    type="button"
+                    class="hint"
+                    data-help="epochs"
+                    aria-label="About training epochs"
+                  >
+                    <i data-icon="info"></i></button
+                  ><output for="epochs" id="epoch-value">1</output>
+                </div>
+                <input type="range" id="epochs" min="1" max="5" value="1" />
+                <div class="ticks"><span>1</span><span id="steps"></span><span>5</span></div>
+              </div>
+              <div class="select-group" id="rate-group">
+                <div class="field-row">
+                  <label for="rate">Learning rate</label
+                  ><button
+                    class="hint"
+                    type="button"
+                    data-help="rate"
+                    aria-label="About learning rate"
+                  >
+                    <i data-icon="info"></i>
+                  </button>
+                </div>
+                <div class="select">
+                  <select id="rate">
+                    <option>0.000005</option>
+                    <option>0.00001</option>
+                    <option selected>0.00002</option>
+                    <option>0.00005</option>
+                    <option>0.0001</option></select
+                  ><i data-icon="chevron-down"></i>
+                </div>
+              </div>
+              <div class="select-group">
+                <div class="field-row">
+                  <label for="classifier">Classifier</label
+                  ><button
+                    class="hint"
+                    type="button"
+                    data-help="classifier"
+                    aria-label="About classifiers"
+                  >
+                    <i data-icon="info"></i>
+                  </button>
+                </div>
+                <div class="select">
+                  <select id="classifier">
+                    <option value="logistic">Logistic regression</option>
+                    <option value="knn">K-nearest neighbors</option></select
+                  ><i data-icon="chevron-down"></i>
+                </div>
+              </div>
+              <button type="button" class="plain advanced" id="advanced">
+                <i data-icon="settings-2"></i> Advanced settings <i data-icon="chevron-right"></i>
+              </button>
+            </fieldset>
+            <button class="primary" id="run" disabled>
+              <i data-icon="play"></i>Run experiment
+            </button>
+          </form>
+          <article class="card map-card" id="map-card">
+            <div class="card-head map-head">
+              <h2>
+                Embedding space
+                <button
+                  type="button"
+                  class="hint"
+                  data-help="map"
+                  aria-label="About embedding space"
+                >
+                  <i data-icon="info"></i>
+                </button>
+              </h2>
+              <div class="segmented" id="layers" aria-label="View representation"></div>
+              <button class="icon-btn" id="expand" aria-label="Expand map" title="Expand map">
+                <i data-icon="maximize-2"></i>
+              </button>
+            </div>
+            <div class="plot" id="plot">
+              <svg
+                id="scatter"
+                role="group"
+                aria-label="Embedding map. Select a message to inspect its neighbors."
+              ></svg>
+              <div class="plot-note"><span id="point-count"></span></div>
+              <div class="plot-guide">
+                <i data-icon="mouse-pointer-click"></i> Select a dot to explore
+              </div>
+              <div class="zoom">
+                <button class="icon-btn" id="zoom-in" aria-label="Zoom in" title="Zoom in">
+                  <i data-icon="plus"></i>
+                </button>
+                <button class="icon-btn" id="zoom-out" aria-label="Zoom out" title="Zoom out">
+                  <i data-icon="minus"></i>
+                </button>
+                <button class="icon-btn" id="fit" aria-label="Fit to view" title="Fit to view">
+                  <i data-icon="scan"></i>
+                </button>
+              </div>
+              <div class="plot-tip" id="plot-tip" hidden></div>
+              <div class="point-card" id="point-card" hidden></div>
+              <div class="progress" id="progress" hidden>
+                <div>
+                  <div class="row">
+                    <b id="stage">Preparing experiment</b><span id="percent"></span>
+                  </div>
+                  <div class="track"><span id="progress-fill"></span></div>
+                  <div class="row">
+                    <span id="progress-info">Running on this computer</span
+                    ><button class="plain" id="stop">Stop</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="map-footer">
+              <div class="legend" id="legend"></div>
+              <label class="switch"
+                ><input type="checkbox" id="errors" /><span></span>Errors only</label
+              >
+            </div>
+          </article>
+        </div>
+        <div id="changes" hidden></div>
+        <div class="insights">
+          <article class="card result-card">
+            <div class="card-head">
+              <h2><i data-icon="chart-column"></i>Model performance</h2>
+              <div class="select small">
+                <select aria-label="Performance metric" id="metric">
+                  <option value="accuracy">Accuracy</option>
+                  <option value="macro_f1">Macro F1</option></select
+                ><i data-icon="chevron-down"></i>
+              </div>
+            </div>
+            <div class="body" id="performance"></div>
+          </article>
+          <article class="card result-card">
+            <div class="card-head">
+              <h2><i data-icon="message-square-text"></i>Try a message</h2>
+              <button class="link" id="example">Use example <i data-icon="repeat-2"></i></button>
+            </div>
+            <div class="body">
+              <form class="try-form" id="try">
+                <input
+                  aria-label="Message to classify"
+                  id="message"
+                  value="Can I cancel my bank transfer?"
+                  maxlength="500"
+                  required
+                /><button
+                  class="primary"
+                  id="send"
+                  disabled
+                  aria-label="Classify message"
+                  title="Classify message"
+                >
+                  <i data-icon="arrow-right"></i>
+                </button>
+              </form>
+              <div id="inference" aria-live="polite"></div>
+            </div>
+          </article>
+        </div>
+        <article class="card analysis">
+          <div class="card-head">
+            <div class="tabs" id="analysis-tabs">
+              <button class="active" data-tab="predictions">
+                <i data-icon="table-2"></i>Predictions</button
+              ><button data-tab="matrix"><i data-icon="target"></i>Confusion matrix</button
+              ><button data-tab="training"><i data-icon="activity"></i>Training loss</button>
+            </div>
+            <span id="val-summary"></span>
+          </div>
+          <div id="predictions">
+            <div class="filters">
+              <label class="search"
+                ><i data-icon="search"></i
+                ><input
+                  type="search"
+                  id="search"
+                  placeholder="Find a message or row ID"
+                  aria-label="Search predictions"
+              /></label>
+              <div class="select small">
+                <select id="filter" aria-label="Filter outcomes"></select
+                ><i data-icon="chevron-down"></i>
+              </div>
+            </div>
+            <div id="results"></div>
+          </div>
+          <div class="diagnostic" id="matrix" hidden></div>
+          <div class="diagnostic" id="training" hidden></div>
+        </article>
+      </section>
+      <section id="history" hidden>
+        <div class="title-row">
+          <div>
+            <h1>Run history</h1>
+            <p>Review saved validation results or reuse a configuration in the playground.</p>
+          </div>
+          <button class="outline" id="refresh"><i data-icon="rotate-ccw"></i>Refresh</button>
+        </div>
+        <div class="card" id="history-table"></div>
+      </section>
+      <footer><span>VectorLab</span><span id="credit">NLU++ by PolyAI · CC BY 4.0</span></footer>
+    </main>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="dialog">
+      <div class="modal-heading">
+        <h2 id="modal-title"></h2>
+        <button class="icon-btn" id="close" aria-label="Close dialog"><i data-icon="x"></i></button>
+      </div>
+      <div id="modal-body"></div>
+    </dialog>
+  </body>
+</html>

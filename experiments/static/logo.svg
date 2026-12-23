@@ -1,0 +1,6 @@
+<svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 23q-2 1.2 0 2.4L16 33q2 1.1 4 0l14-7.6q2-1.2 0-2.4L18 14Z" fill="#4832cb"/>
+<path d="M2 16q-2 1.2 0 2.4l14 7.7q2 1.1 4 0l14-7.7q2-1.2 0-2.4L18 7Z" fill="#7462fa" stroke="#fff" stroke-width="1.4"/>
+<path d="M2 9q-2 1.2 0 2.4L16 19q2 1.1 4 0l14-7.6q2-1.2 0-2.4L20 1.6q-2-1.1-4 0Z" fill="#a299ff" stroke="#fff" stroke-width="1.4"/>
+<path d="M4 10 18 2.6 32 10l-14 7.6Z" fill="#7761ff"/><path d="M18 2.6 32 10l-14 7.6Z" fill="#9f92ff"/>
+</svg>

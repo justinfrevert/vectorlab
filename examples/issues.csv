@@ -1,0 +1,37 @@
+text,label
+The app crashes when I open a second workspace,bug
+The chart disappears after a refresh,bug
+Search returns duplicate results for a single file,bug
+I cannot sign in after the latest update,bug
+Exporting a large report hangs forever,bug
+My saved settings vanished overnight,bug
+Clicking delete removes the wrong item,bug
+The desktop app freezes when I paste an image,bug
+Notifications stopped working on mobile,bug
+The login button does nothing in Firefox,bug
+The invoice total is doubled on the print view,bug
+I get an error every time I rename a folder,bug
+Please add a dark theme,feature
+Could you support signing in with a hardware key?,feature
+I'd love to export charts as SVG files,feature
+Add a keyboard shortcut for the command palette,feature
+We need an option to schedule weekly reports,feature
+Please let us share a workspace with guests,feature
+Can you add filtering by author?,feature
+It would be great to have offline editing,feature
+Support for bulk renaming would save us time,feature
+I wish I could pin a tab in the sidebar,feature
+Please allow custom notification sounds,feature
+Could we get an Android widget?,feature
+How do I change my email address?,question
+Where can I find the API documentation?,question
+Does the desktop app work on Linux?,question
+How many users can join a workspace?,question
+Is there a shortcut for undo?,question
+What does the yellow status icon mean?,question
+Where are my backups stored?,question
+How can I download a copy of my invoice?,question
+Which browsers do you support?,question
+Do I need a paid account to use reports?,question
+Can I restore an archived folder?,question
+How do I install the latest release?,question

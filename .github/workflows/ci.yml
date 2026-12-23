@@ -1,0 +1,46 @@
+name: Test and package
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install tools and locked dependencies
+        run: |
+          python -m pip install uv==0.11.14 ruff==0.17.8
+          uv sync --locked --python ${{ matrix.python }}
+      - name: Check formatting and imports
+        run: |
+          ruff format --check experiments vectorlab examples tests
+          ruff check experiments vectorlab examples tests
+      - name: Run offline tests
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: uv run --locked pytest -q
+      - name: Check the installed wheel outside the checkout
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: |
+          uv build
+          uv pip install --reinstall --no-deps dist/*.whl
+          source .venv/bin/activate
+          cd "$RUNNER_TEMP"
+          python -c 'from experiments.config import DEFAULT_CONFIG, load_config; assert load_config(DEFAULT_CONFIG).dataset_id == "banking"'
+          lab --help
+          experiment --data "$GITHUB_WORKSPACE/examples/issues.csv" --models tfidf
+          vectorlab train --model tfidf --data "$GITHUB_WORKSPACE/examples/issues.csv" --output model
+          vectorlab predict --model model "The app crashed"
+          vectorlab evaluate --model model --data "$GITHUB_WORKSPACE/examples/issues-test.csv" --unknown-label other
